@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Deck {
+  id        String   @id @default(cuid())
+  name      String
+  category  String?
+  cards     Card[]
+  createdAt DateTime @default(now())
+}
+
+model Card {
+  id          String   @id @default(cuid())
+  deckId      String
+  deck        Deck     @relation(fields: [deckId], references: [id])
+  title       String
+  description String?
+  imageUrl    String?
+  difficulty  Int      @default(1)
+  createdAt   DateTime @default(now())
+}
