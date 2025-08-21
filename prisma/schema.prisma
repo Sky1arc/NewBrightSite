@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -7,21 +8,10 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Deck {
-  id        String   @id @default(cuid())
-  name      String
-  category  String?
-  cards     Card[]
+model Card {
+  id        Int     @id @default(autoincrement())
+  value     String
+  type      String
   createdAt DateTime @default(now())
 }
-
-model Card {
-  id          String   @id @default(cuid())
-  deckId      String
-  deck        Deck     @relation(fields: [deckId], references: [id])
-  title       String
-  description String?
-  imageUrl    String?
-  difficulty  Int      @default(1)
-  createdAt   DateTime @default(now())
-}
+    

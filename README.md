@@ -1,24 +1,16 @@
-# OT Deck Game — Starter
+# OT Cognitive Deck Games — DB Integrated (Final)
 
-## Quickstart
-1. Copy files into a new project directory (or clone and save each file).
-2. Create a Postgres database (use pgAdmin) named `ot_deck_game` and update `.env`.
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Generate Prisma client and run migrations:
-   ```bash
-   npx prisma generate
-   npx prisma migrate dev --name init
-   ```
-5. Seed data (optional):
-   ```bash
-   npm run prisma:seed
-   ```
-6. Run the dev server:
-   ```bash
-   npm run dev
-   ```
+This is a Next.js (Pages Router) app with Prisma (Postgres) where games pull randomized data from the database via API routes.
 
-Open http://localhost:3000 and you should see the deck list.
+## Quick start
+1. Copy `.env.example` → `.env` and set `DATABASE_URL`.
+2. Install dependencies: `npm install`
+3. Prisma:
+   - `npx prisma generate`
+   - `npx prisma db push`
+   - `node prisma/seed.js`
+4. Run dev server: `npm run dev`
+5. Open http://localhost:3000
+
+Notes:
+- Replace the placeholder images in `public/assets/` with real images as desired.
