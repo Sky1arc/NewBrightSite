@@ -3,5 +3,6 @@
   "/_error": "pages/_error.js",
   "/_document": "pages/_document.js",
   "/": "pages/index.js",
-  "/games/memory": "pages/games/memory.js"
+  "/games/cognitive/color-shape-match": "pages/games/cognitive/color-shape-match.js",
+  "/api/shapes": "pages/api/shapes.js"
 }
