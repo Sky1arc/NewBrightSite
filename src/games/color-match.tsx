@@ -1,0 +1,13 @@
+"use client"
+
+export default function ColorMatch() {
+  return (
+    <div className="p-6">
+      <h2 className="text-xl font-bold mb-4">Color Match</h2>
+      <p className="text-gray-600">
+        This is a stub for the <strong>Color Match</strong> game.
+        Gameplay will go here.
+      </p>
+    </div>
+  )
+}
