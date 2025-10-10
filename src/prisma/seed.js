@@ -35,7 +35,7 @@ async function main() {
     }),
   ]);
 
-  const [cognitive, motor, sensory] = decks;
+  const [cognitive, motor, sensory, social, emotional, selfcare,] = decks;
 
   // Cognitive examples
   await prisma.card.createMany({
@@ -87,9 +87,8 @@ async function main() {
     ],
     skipDuplicates: true,
   });
-}
 
-//Social skills
+  //Social skills
 await prisma.card.createMany({
   data: [
     { name: "Body Language", slug: "body-language", difficulty: "Easy", deckId: social.id },
@@ -139,6 +138,7 @@ await prisma.card.createMany({
   ],
   skipDuplicates: true,
 });
+}
 
 main()
   .catch((e) => {
