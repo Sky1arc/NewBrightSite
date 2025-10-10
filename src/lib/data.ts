@@ -1,36 +1,24 @@
 // src/lib/data.ts
-
-// Words for memory games
 export const words = [
-  "Dog", "Cat", "Car", "Bus", "Tree", "Book", "Ball", "Fish",
-  "Sun", "Moon", "Star", "Bird", "Apple", "Banana", "Fox", "Ring"
+  "Dog","Cat","Car","Bus","Tree","Book","Ball","Fish",
+  "Sun","Moon","Star","Bird","Apple","Banana","Fox","Ring",
+  "Cup","Hat","Shoe","Chair","Plate","Spoon","Boat","Key",
+  "Pencil","Phone","Clock","Bed","Door","Window","Flower","Leaf",
 ];
 
-export const colors = [
-  "red", "blue", "green", "yellow", "purple", "orange", "pink", "brown"
-];
+export const animals = ["Dog","Cat","Fox","Bird","Horse","Cow","Sheep"];
+export const fruits = ["Apple","Banana","Grapes","Pumpkin","Orange","Pear"];
 
-// Shapes for motor/sensory
-export const shapes = [
-  { type: "circle", color: "red" },
-  { type: "square", color: "blue" },
-  { type: "triangle", color: "green" },
-  { type: "star", color: "gold" },
-  { type: "hexagon", color: "purple" },
-];
+export const numbers = [1,2,3,4,5,6,7,8,9,10,11,12];
 
-// Textures (just labels, could map to assets later)
-export const textures = ["Rough", "Smooth", "Soft", "Hard", "Bumpy"];
+export const shapes = ["circle","square","triangle","star","hexagon"];
+export const colors = ["red","blue","green","yellow","purple","orange","teal","pink","gold","indigo"];
 
-// Sounds (labels, could map to audio files later)
-export const sounds = ["Beep", "Clap", "Bell", "Drum", "Whistle"];
+export const textures = ["Rough","Smooth","Soft","Hard","Bumpy"];
+export const sounds = ["Beep","Clap","Bell","Drum","Whistle"];
 
-export const animals = [
-  "Dog", "Cat", "Elephant", "Lion", "Tiger", "Giraffe", "Zebra", "Monkey"
+export const storySets = [
+  ["Wake up","Brush teeth","Eat breakfast","Go to school"],
+  ["Plant seed","Water plant","Plant grows","Pick fruit"],
+  ["Mix flour","Bake cake","Frost cake","Eat cake"],
 ];
-export const fruits = [
-  "Apple", "Banana", "Orange", "Grapes", "Mango", "Pineapple", "Strawberry", "Peach"
-];
-export const numbers = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ];
-export const letters = [ 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J' ];
-export const sizes = [ "Small", "Medium", "Large" ];

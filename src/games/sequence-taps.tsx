@@ -1,54 +1,40 @@
-// src/games/sequence-taps.tsx
-"use client"
-import { useState, useEffect } from "react"
+"use client";
+import { useState } from "react";
+import { shuffleArray } from "@/lib/utils";
 
 export default function SequenceTaps() {
-  const colors = ["red", "blue", "green", "yellow"]
-  const [sequence, setSequence] = useState<string[]>([])
-  const [player, setPlayer] = useState<string[]>([])
-  const [round, setRound] = useState(1)
-  const [status, setStatus] = useState("Watch the sequence...")
+  const [sequence] = useState(() => shuffleArray([1, 2, 3, 4]).slice(0, 3));
+  const [input, setInput] = useState<number[]>([]);
+  const [msg, setMsg] = useState("");
 
-  const newRound = () => {
-    const newSeq = Array.from({ length: round }, () =>
-      colors[Math.floor(Math.random() * colors.length)]
-    )
-    setSequence(newSeq)
-    setPlayer([])
-    setStatus("Watch carefully!")
-  }
-
-  useEffect(() => {
-    newRound()
-  }, [round])
-
-  const tap = (color: string) => {
-    const newPlayer = [...player, color]
-    setPlayer(newPlayer)
-    if (newPlayer.join() === sequence.join()) {
-      setStatus("✅ Correct! Next round...")
-      setTimeout(() => setRound(round + 1), 1000)
-    } else if (!sequence.join().startsWith(newPlayer.join())) {
-      setStatus("❌ Wrong! Restarting...")
-      setRound(1)
+  const tap = (n: number) => {
+    const next = [...input, n];
+    setInput(next);
+    if (next.length === sequence.length) {
+      const correct = next.every((v, i) => v === sequence[i]);
+      setMsg(correct ? "✅ Correct!" : "❌ Try again");
+      setInput([]);
     }
-  }
+  };
 
   return (
-    <div className="p-6 text-center">
-      <h2 className="text-2xl font-semibold mb-4">Sequence Memory</h2>
-      <p className="mb-3">{status}</p>
-      <div className="flex justify-center gap-3 mt-4 flex-wrap">
-        {colors.map((c) => (
-          <button
-            key={c}
-            onClick={() => tap(c)}
-            className={`w-20 h-20 rounded-md`}
-            style={{ background: c }}
-          />
-        ))}
+    <div className="game-container">
+      <div className="game-board text-center">
+        <h1 className="text-2xl font-bold mb-3">Sequence Taps 🔢</h1>
+        <p className="text-gray-600 mb-3">Follow the order: {sequence.join(", ")}</p>
+        <div className="grid grid-cols-2 gap-3">
+          {[1, 2, 3, 4].map((n) => (
+            <button
+              key={n}
+              onClick={() => tap(n)}
+              className="p-6 border rounded text-xl bg-white"
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+        <p className="mt-3">{msg}</p>
       </div>
-      <p className="mt-4">Round: {round}</p>
     </div>
-  )
+  );
 }

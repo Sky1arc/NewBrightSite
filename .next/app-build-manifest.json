@@ -1,9 +1,9 @@
 {
   "pages": {
-    "/decks/[deck]/page": [
+    "/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/decks/[deck]/page.js"
+      "static/chunks/app/page.js"
     ],
     "/layout": [
       "static/chunks/webpack.js",
@@ -16,10 +16,10 @@
       "static/chunks/main-app.js",
       "static/chunks/app/decks/page.js"
     ],
-    "/games/[slug]/page": [
+    "/decks/[deck]/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/games/[slug]/page.js"
+      "static/chunks/app/decks/[deck]/page.js"
     ]
   }
 }

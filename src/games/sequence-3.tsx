@@ -1,34 +1,24 @@
-"use client"
-import { useState } from "react"
-import { numbers } from "@/lib/data"
-import { shuffleArray } from "@/lib/random"
+"use client";
+import { useState } from "react";
+import { numbers } from "@/lib/data";
+import { shuffleArray } from "@/lib/utils";
 
 export default function Sequence3() {
-  const [seq] = useState(() => shuffleArray(numbers).slice(0, 3).sort())
-  const [input, setInput] = useState<number[]>([])
+  const seq = shuffleArray(numbers).slice(0,3).sort((a,b)=>a-b);
+  const [input, setInput] = useState<number[]>([]);
+  const pick = (n:number)=> setInput(prev=> [...prev, n]);
 
-  function handlePick(n: number) {
-    setInput([...input, n])
-  }
-
-  const isCorrect =
-    input.length === 3 && input.every((n, i) => n === seq[i])
+  const correct = input.length===3 && input.every((v,i)=> v===seq[i]);
 
   return (
-    <div>
-      <h2 className="text-xl mb-4">Select numbers in order (3 steps)</h2>
-      <div className="flex gap-2 mb-4">
-        {shuffleArray(seq).map((n, i) => (
-          <button
-            key={i}
-            onClick={() => handlePick(n)}
-            className="p-4 border rounded bg-white"
-          >
-            {n}
-          </button>
-        ))}
+    <div className="game-container">
+      <div className="game-board">
+        <h1 className="text-2xl font-bold mb-3">Sequence — 3 steps</h1>
+        <p className="text-sm text-gray-600 mb-4">Tap numbers in order</p>
+        <div className="flex gap-2 mb-4">{shuffleArray(seq).map(n=> <button key={n} onClick={()=>pick(n)} className="px-3 py-2 border rounded bg-white">{n}</button>)}</div>
+        <div className="flex gap-2">{input.map((v,i)=> <span key={i} className="px-3 py-2 border bg-gray-100">{v}</span>)}</div>
+        {correct && <div className="mt-4 text-green-600 font-semibold">✅ Correct!</div>}
       </div>
-      {isCorrect && <p>✅ Correct order!</p>}
     </div>
-  )
+  );
 }

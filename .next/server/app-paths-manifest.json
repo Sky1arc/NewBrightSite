@@ -1,5 +1,5 @@
 {
   "/decks/[deck]/page": "app/decks/[deck]/page.js",
-  "/decks/page": "app/decks/page.js",
-  "/games/[slug]/page": "app/games/[slug]/page.js"
+  "/page": "app/page.js",
+  "/decks/page": "app/decks/page.js"
 }

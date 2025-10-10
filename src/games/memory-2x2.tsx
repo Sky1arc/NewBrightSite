@@ -1,58 +1,52 @@
 "use client";
-
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { words } from "@/lib/data";
-import { shuffleArray, pickRandom } from "@/lib/random";
+import { shuffleArray } from "@/lib/utils";
+
+type C = { id: number; word: string; flipped: boolean; matched: boolean };
 
 export default function Memory2x2() {
-  // pick 2 random words, duplicate them, shuffle
-  const [cards, setCards] = useState<{ word: string; flipped: boolean; id: number }[]>([]);
-  const [flippedIndices, setFlippedIndices] = useState<number[]>([]);
+  const [cards, setCards] = useState<C[]>(() => {
+    const sel = shuffleArray(words).slice(0,2);
+    const pair = shuffleArray([...sel, ...sel]);
+    return pair.map((w, i) => ({ id:i, word:w, flipped:false, matched:false }));
+  });
+  const [flipped, setFlipped] = useState<number[]>([]);
 
-  useEffect(() => {
-    const chosen = pickRandom(words, 2);
-    const deck = shuffleArray([...chosen, ...chosen]).map((word, i) => ({
-      word,
-      flipped: false,
-      id: i,
-    }));
-    setCards(deck);
-  }, []);
-
-  const handleFlip = (idx: number) => {
-    if (cards[idx].flipped || flippedIndices.length === 2) return;
-
-    const newCards = [...cards];
-    newCards[idx].flipped = true;
-    setCards(newCards);
-
-    const newFlipped = [...flippedIndices, idx];
-    setFlippedIndices(newFlipped);
-
-    if (newFlipped.length === 2) {
-      const [a, b] = newFlipped;
-      if (cards[a].word !== cards[b].word) {
-        setTimeout(() => {
-          newCards[a].flipped = false;
-          newCards[b].flipped = false;
-          setCards([...newCards]);
-        }, 800);
-      }
-      setTimeout(() => setFlippedIndices([]), 800);
+  const flip = (i: number) => {
+    if (cards[i].flipped || cards[i].matched || flipped.length===2) return;
+    const next = cards.map(c => c.id===i? {...c, flipped:true}:c);
+    setCards(next);
+    const nf = [...flipped, i];
+    setFlipped(nf);
+    if (nf.length===2) {
+      setTimeout(() => {
+        setCards(prev => {
+          const [a,b]=nf;
+          if (prev[a].word===prev[b].word) {
+            return prev.map(p=> (p.id===a||p.id===b)? {...p, matched:true}:p );
+          }
+          return prev.map(p=> (p.id===a||p.id===b)? {...p, flipped:false}:p );
+        });
+        setFlipped([]);
+      }, 700);
     }
   };
 
   return (
-    <div className="grid grid-cols-2 gap-4 max-w-xs mx-auto">
-      {cards.map((card, idx) => (
-        <button
-          key={card.id}
-          className="h-20 w-20 border flex items-center justify-center text-lg bg-gray-200"
-          onClick={() => handleFlip(idx)}
-        >
-          {card.flipped ? card.word : "?"}
-        </button>
-      ))}
+    <div className="game-container">
+      <div className="game-board">
+        <h1 className="text-2xl font-bold mb-3">Memory 2x2</h1>
+        <div className="grid grid-cols-2 gap-3">
+          {cards.map(c=>(
+            <button key={c.id} onClick={()=>flip(c.id)} disabled={c.matched} className="h-20 border rounded bg-white">
+              <div className="flex items-center justify-center h-full text-lg">
+                {c.flipped || c.matched ? c.word : "?"}
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

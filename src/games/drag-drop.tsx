@@ -1,38 +1,54 @@
-// src/games/drag-drop.tsx
-"use client"
-import { useState } from "react"
+"use client";
+import { useState } from "react";
+import { colors } from "@/lib/data";
+import { pickRandom } from "@/lib/utils";
 
 export default function DragDrop() {
-  const [message, setMessage] = useState("")
-  const [dropped, setDropped] = useState(false)
+  const [targets] = useState(pickRandom(colors, 3));
+  const [dragged, setDragged] = useState<string | null>(null);
+  const [matched, setMatched] = useState<string[]>([]);
+
+  const onDragStart = (color: string) => setDragged(color);
+  const onDrop = (color: string) => {
+    if (dragged === color && !matched.includes(color)) {
+      setMatched([...matched, color]);
+    }
+    setDragged(null);
+  };
 
   return (
-    <div className="p-6 text-center">
-      <h2 className="text-2xl font-semibold mb-4">Drag the box into the target!</h2>
-      <div
-        className="inline-block p-8 border-2 border-dashed border-gray-400 rounded-lg"
-        onDrop={() => {
-          setDropped(true)
-          setMessage("✅ Great job!")
-        }}
-        onDragOver={(e) => e.preventDefault()}
-        style={{ minWidth: 200, minHeight: 200 }}
-      >
-        {dropped ? (
-          <p className="text-green-600">Box placed!</p>
-        ) : (
-          <p className="text-gray-500">Drop here</p>
-        )}
-      </div>
+    <div className="game-container">
+      <div className="game-board">
+        <h1 className="text-2xl font-bold mb-3">Drag & Drop</h1>
+        <p className="text-gray-600 mb-4">Match colors by dragging!</p>
 
-      <div className="mt-6">
-        <div
-          draggable
-          onDragStart={() => setMessage("")}
-          className="inline-block w-16 h-16 bg-blue-500 rounded-md cursor-grab"
-        />
+        <div className="flex justify-around mb-6">
+          {targets.map((c) => (
+            <div
+              key={c}
+              className="w-16 h-16 rounded shadow"
+              style={{ backgroundColor: c }}
+              draggable
+              onDragStart={() => onDragStart(c)}
+            />
+          ))}
+        </div>
+
+        <div className="flex justify-around">
+          {targets.map((c) => (
+            <div
+              key={c}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => onDrop(c)}
+              className={`w-16 h-16 border-2 border-dashed flex items-center justify-center rounded ${
+                matched.includes(c) ? "bg-green-200" : ""
+              }`}
+            >
+              🎯
+            </div>
+          ))}
+        </div>
       </div>
-      <p className="mt-4">{message}</p>
     </div>
-  )
+  );
 }

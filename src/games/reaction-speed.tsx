@@ -1,45 +1,46 @@
-// src/games/reaction-speed.tsx
-"use client"
-import { useState, useEffect } from "react"
+"use client";
+import { useEffect, useState } from "react";
 
 export default function ReactionSpeed() {
-  const [ready, setReady] = useState(false)
-  const [time, setTime] = useState<number | null>(null)
-  const [start, setStart] = useState(0)
+  const [ready, setReady] = useState(false);
+  const [message, setMessage] = useState("Wait for green...");
+  const [startTime, setStartTime] = useState<number | null>(null);
+  const [reaction, setReaction] = useState<number | null>(null);
 
-  const startTest = () => {
-    setTime(null)
-    const delay = 1000 + Math.random() * 3000
-    setReady(false)
-    setTimeout(() => {
-      setReady(true)
-      setStart(performance.now())
-    }, delay)
-  }
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setReady(true);
+      setMessage("Click now!");
+      setStartTime(performance.now());
+    }, Math.random() * 3000 + 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
-  const handleClick = () => {
-    if (!ready) return alert("Too soon!")
-    const end = performance.now()
-    setTime(end - start)
-    setReady(false)
-  }
+  const click = () => {
+    if (!ready) {
+      setMessage("Too early! ❌");
+    } else if (startTime) {
+      const t = performance.now() - startTime;
+      setReaction(t);
+      setMessage(`Your reaction: ${Math.round(t)} ms`);
+      setReady(false);
+    }
+  };
 
   return (
-    <div className="p-6 text-center">
-      <h2 className="text-2xl font-semibold mb-4">Reaction Speed Test</h2>
-      <button
-        onClick={ready ? handleClick : startTest}
-        className={`px-6 py-4 text-white rounded text-lg ${
-          ready ? "bg-green-600" : "bg-blue-600"
-        }`}
-      >
-        {ready ? "Click!" : "Start Test"}
-      </button>
-      {time && (
-        <p className="mt-4 text-lg">
-          ⏱️ Your reaction time: <b>{time.toFixed(0)} ms</b>
-        </p>
-      )}
+    <div className="game-container">
+      <div className="game-board text-center">
+        <h1 className="text-2xl font-bold mb-3">Reaction Speed ⚡</h1>
+        <button
+          onClick={click}
+          className={`w-64 h-64 rounded ${
+            ready ? "bg-green-500" : "bg-red-500"
+          } text-white text-2xl font-semibold`}
+        >
+          {message}
+        </button>
+        {reaction && <p className="mt-4 text-lg">Time: {Math.round(reaction)} ms</p>}
+      </div>
     </div>
-  )
+  );
 }

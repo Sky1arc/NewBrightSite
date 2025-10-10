@@ -1,45 +1,44 @@
-// src/games/tap-shapes.tsx
-"use client"
-import { useState, useEffect } from "react"
+"use client";
+import { useState } from "react";
+import { shapes } from "@/lib/data";
+import { pickRandom, randomColor } from "@/lib/utils";
 
 export default function TapShapes() {
-  const colors = ["red", "blue", "green", "yellow", "purple"]
-  const [target, setTarget] = useState("")
-  const [message, setMessage] = useState("")
+  const [target] = useState(pickRandom(shapes, 1)[0]);
+  const [color] = useState(randomColor());
+  const [shapesList] = useState(() =>
+    Array.from({ length: 9 }, () => ({
+      shape: pickRandom(shapes, 1)[0],
+      color: randomColor(),
+    }))
+  );
+  const [score, setScore] = useState(0);
 
-  useEffect(() => {
-    randomize()
-  }, [])
-
-  const randomize = () => {
-    setTarget(colors[Math.floor(Math.random() * colors.length)])
-    setMessage("")
-  }
+  const click = (s: string) => {
+    if (s === target) setScore(score + 1);
+  };
 
   return (
-    <div className="p-6 text-center">
-      <h2 className="text-2xl font-semibold mb-4">
-        Tap the <span className="capitalize">{target}</span> circle!
-      </h2>
-      <div className="flex flex-wrap justify-center gap-4">
-        {colors.map((color) => (
-          <button
-            key={color}
-            className="w-20 h-20 rounded-full"
-            style={{ background: color }}
-            onClick={() =>
-              setMessage(color === target ? "✅ Correct!" : "❌ Try again!")
-            }
-          />
-        ))}
+    <div className="game-container">
+      <div className="game-board">
+        <h1 className="text-2xl font-bold mb-2">Tap Shapes</h1>
+        <p className="text-gray-600 mb-4">
+          Tap all <b>{target}</b> shapes!
+        </p>
+        <div className="grid grid-cols-3 gap-3">
+          {shapesList.map((item, i) => (
+            <button
+              key={i}
+              onClick={() => click(item.shape)}
+              className="aspect-square rounded border flex items-center justify-center"
+              style={{ backgroundColor: item.color }}
+            >
+              {item.shape}
+            </button>
+          ))}
+        </div>
+        <p className="mt-4 font-semibold">Score: {score}</p>
       </div>
-      <p className="mt-4">{message}</p>
-      <button
-        onClick={randomize}
-        className="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-      >
-        Next Round
-      </button>
     </div>
-  )
+  );
 }

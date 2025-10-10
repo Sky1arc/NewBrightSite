@@ -691,6 +691,43 @@ html, body {
   }
 }
 
+/* 🕹️ Game Area Layout */
+.game-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 120px); /* fits within viewport minus navbar/footer if any */
+  max-width: 100%;
+  padding: 1rem;
+}
+
+.game-board {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  width: 100%;
+  max-width: 700px; /* adjust for your preference */
+  text-align: center;
+}
+/* 🖐️ Touch & Readability Enhancements */
+.game-board button,
+.game-board .emoji {
+  font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .game-board {
+    padding: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .game-board button,
+  .game-board .emoji {
+    font-size: 1.25rem;
+  }
+}
+
 .hover\:text-gray-300:hover {
   --tw-text-opacity: 1;
   color: rgb(209 213 219 / var(--tw-text-opacity));

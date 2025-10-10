@@ -1,61 +1,23 @@
-// src/games/balance-match.tsx
-"use client"
-import { useState } from "react"
+"use client";
+import { useState } from "react";
 
 export default function BalanceMatch() {
-  const randomWeight = () => Math.floor(Math.random() * 5) + 1
-  const [left, setLeft] = useState(randomWeight())
-  const [right, setRight] = useState(randomWeight())
-
-  const adjust = (side: "left" | "right", amount: number) => {
-    if (side === "left") setLeft(left + amount)
-    else setRight(right + amount)
-  }
-
-  const balanced = left === right
-
-  const reset = () => {
-    setLeft(randomWeight())
-    setRight(randomWeight())
-  }
+  const [left, setLeft] = useState(50);
+  const [right, setRight] = useState(50);
+  const balanced = Math.abs(left - right) < 10;
 
   return (
-    <div className="p-6 text-center">
-      <h2 className="text-2xl font-semibold mb-4">Balance the Weights</h2>
-
-      <div className="flex justify-center gap-6 items-center mb-4">
-        <div className="text-lg">
-          ⚖️ Left: {left}
-          <div className="mt-2">
-            <button onClick={() => adjust("left", 1)} className="px-2 py-1 bg-gray-200 rounded mx-1">
-              +1
-            </button>
-            <button onClick={() => adjust("left", -1)} className="px-2 py-1 bg-gray-200 rounded mx-1">
-              -1
-            </button>
-          </div>
+    <div className="game-container">
+      <div className="game-board text-center">
+        <h1 className="text-2xl font-bold mb-3">Balance Match ⚖️</h1>
+        <p className="text-gray-600 mb-4">Adjust sliders to balance both sides!</p>
+        <div className="flex justify-around mb-4">
+          <input type="range" min={0} max={100} value={left} onChange={e => setLeft(Number(e.target.value))} />
+          <input type="range" min={0} max={100} value={right} onChange={e => setRight(Number(e.target.value))} />
         </div>
-
-        <div className="text-lg">
-          Right: {right} ⚖️
-          <div className="mt-2">
-            <button onClick={() => adjust("right", 1)} className="px-2 py-1 bg-gray-200 rounded mx-1">
-              +1
-            </button>
-            <button onClick={() => adjust("right", -1)} className="px-2 py-1 bg-gray-200 rounded mx-1">
-              -1
-            </button>
-          </div>
-        </div>
+        <p>Left: {left} | Right: {right}</p>
+        {balanced && <p className="text-green-600 mt-3 font-semibold">✅ Balanced!</p>}
       </div>
-
-      <p className="mt-4 font-medium">
-        {balanced ? "✅ Balanced perfectly!" : "⚖️ Keep adjusting..."}
-      </p>
-
-      <button onClick={reset} className="mt-4 px-4 py-2 bg-blue-600 text-white rounded">
-        Randomize Again
-      </button>
     </div>
-  )
+  );
 }

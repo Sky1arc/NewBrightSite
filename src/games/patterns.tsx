@@ -1,90 +1,42 @@
-"use client"
-import { useMemo, useState } from "react"
-import { shapes, colors } from "@/lib/data"
-import { pickOne, shuffleArray } from "@/lib/random"
+"use client";
+import { useState } from "react";
+import { shapes, colors } from "@/lib/data";
+import { pickRandom } from "@/lib/utils";
 
-type Step = { shape: string; color: string }
+type Step = { shape:string; color:string };
 
 export default function Patterns() {
-  // generate a random sequence of 3 steps on first render
-  const sequence = useMemo<Step[]>(
-    () =>
-      Array.from({ length: 3 }, () => {
-        const s = pickOne(shapes)    // s is { type, color }
-        const c = pickOne(colors)   // c is a color string
-        // choose shape type and a color (color can be independent)
-        return { shape: s.type, color: c }
-      }),
-    []
-  )
+  const seq = useState(()=> Array.from({length:3}, ()=> ({ shape: pickRandom(shapes,1)[0], color: pickRandom(colors,1)[0] } )) )[0];
+  const [input, setInput] = useState<Step[]>([]);
+  const [msg, setMsg] = useState<string | null>(null);
 
-  // options shown to the user (randomized each session)
-  const options = useMemo<Step[]>(
-    () =>
-      shuffleArray(
-        Array.from({ length: 6 }, (_, i) => {
-          const s = pickOne(shapes)
-          const c = pickOne(colors)
-          return { shape: s.type, color: c }
-        })
-      ),
-    []
-  )
-
-  const [input, setInput] = useState<Step[]>([])
-  const [message, setMessage] = useState("")
-
-  function handlePick(opt: Step) {
-    const next = [...input, opt]
-    setInput(next)
-
-    if (next.length === sequence.length) {
-      const correct = sequence.every(
-        (s, i) => s.shape === next[i].shape && s.color === next[i].color
-      )
-      setMessage(correct ? "✅ Correct!" : "❌ Try again")
-      setInput([])
-      // optionally reshuffle a new sequence after a short delay:
-      // (if you want the sequence to change after each try, you can set state here)
+  const choose = (shape:string, color:string)=>{
+    const next = [...input, {shape,color}];
+    setInput(next);
+    if(next.length===seq.length){
+      const ok = seq.every((s,i)=> s.shape===next[i].shape && s.color===next[i].color);
+      setMsg(ok? "✅ Correct!":"❌ Wrong");
     }
-  }
+  };
 
   return (
-    <div className="p-4">
-      <h2 className="text-xl font-bold mb-3">Repeat the sequence</h2>
+    <div className="game-container">
+      <div className="game-board">
+        <h1 className="text-2xl font-bold mb-3">Patterns</h1>
+        <p className="text-sm text-gray-600 mb-4">Repeat the pattern</p>
 
-      <div className="mb-3">
-        <div className="text-sm text-gray-600">Watch the sequence:</div>
-        <div className="flex gap-2 mt-2">
-          {sequence.map((s, i) => (
-            <div
-              key={i}
-              className="px-3 py-2 rounded border text-center"
-              style={{ background: s.color }}
-            >
-              {s.shape}
-            </div>
+        <div className="flex gap-2 mb-4">
+          {seq.map((s,i)=>(<div key={i} className="p-3 border rounded" style={{background:s.color}}>{s.shape}</div>))}
+        </div>
+
+        <div className="grid grid-cols-4 gap-2">
+          {shapes.flatMap(sh => colors.map(col=> ({sh, col}))).slice(0,12).map((o,i)=>(
+            <button key={i} onClick={()=>choose(o.sh, o.col)} className="p-3 border rounded" style={{background:o.col}}>{o.sh}</button>
           ))}
         </div>
-      </div>
 
-      <div className="mb-3">
-        <div className="text-sm text-gray-600">Pick the items in the same order:</div>
-        <div className="flex gap-2 flex-wrap mt-2">
-          {options.map((opt, i) => (
-            <button
-              key={`${opt.shape}-${opt.color}-${i}`}
-              onClick={() => handlePick(opt)}
-              className="px-3 py-2 border rounded"
-              style={{ background: opt.color }}
-            >
-              {opt.shape}
-            </button>
-          ))}
-        </div>
+        {msg && <div className="mt-4">{msg}</div>}
       </div>
-
-      {message && <div className="mt-3 font-medium">{message}</div>}
     </div>
-  )
+  );
 }

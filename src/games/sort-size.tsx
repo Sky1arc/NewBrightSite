@@ -1,44 +1,32 @@
-"use client"
-import { useState } from "react"
-import { numbers } from "@/lib/data"
-import { shuffleArray } from "@/lib/random"
+"use client";
+import { useState } from "react";
+import { numbers } from "@/lib/data";
+import { shuffleArray } from "@/lib/utils";
 
 export default function SortSize() {
-  const [items, setItems] = useState(() => shuffleArray(numbers).slice(0, 4))
-  const [sorted, setSorted] = useState<number[]>([])
-
-  function handleSelect(num: number) {
-    const next = [...sorted, num]
-    setSorted(next)
-    setItems(items.filter(n => n !== num))
-  }
-
-  const isCorrect =
-    sorted.length === 4 &&
-    sorted.every((n, i, arr) => i === 0 || arr[i - 1] <= n)
+  const [items, setItems] = useState<number[]>(()=> shuffleArray(numbers).slice(0,4));
+  const [picked, setPicked] = useState<number[]>([]);
+  const select = (n:number)=> {
+    setPicked(p=>[...p,n]);
+    setItems(items.filter(x=>x!==n));
+  };
+  const isCorrect = picked.length===4 && picked.every((v,i,arr)=> i===0 || arr[i-1] <= v);
 
   return (
-    <div>
-      <h2 className="text-xl mb-4">Order numbers from smallest to largest</h2>
-      <div className="flex gap-2">
-        {items.map((n, idx) => (
-          <button
-            key={idx}
-            onClick={() => handleSelect(n)}
-            className="p-4 border rounded bg-white shadow"
-          >
-            {n}
-          </button>
-        ))}
+    <div className="game-container">
+      <div className="game-board">
+        <h1 className="text-2xl font-bold mb-3">Sort by Size</h1>
+        <p className="text-sm text-gray-600 mb-4">Tap numbers from smallest to largest</p>
+        <div className="flex gap-3 mb-4">
+          {items.map(n=>(
+            <button key={n} onClick={()=>select(n)} className="px-4 py-2 border rounded bg-white">{n}</button>
+          ))}
+        </div>
+        <div className="flex gap-2 mb-3">
+          {picked.map((p,i)=>(<span key={i} className="px-3 py-2 border bg-gray-100">{p}</span>))}
+        </div>
+        {isCorrect && <div className="text-green-600 font-semibold">✅ Correct order!</div>}
       </div>
-      <div className="flex gap-2 mt-4">
-        {sorted.map((n, idx) => (
-          <span key={idx} className="px-3 py-2 border bg-gray-100">
-            {n}
-          </span>
-        ))}
-      </div>
-      {isCorrect && <p className="mt-4">✅ Correct order!</p>}
     </div>
-  )
+  );
 }
